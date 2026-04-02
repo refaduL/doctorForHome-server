@@ -57,7 +57,11 @@ export const getAppointmentsByPatientId = async (req, res) => {
       ],
       order: [["appointment_date", "ASC"], ["serial_no", "ASC"]],
     });
-    res.status(200).json(appointments);
+    res.status(200).json({
+      success: true,
+      message: "Appointments retrived Successfully",
+      payload: appointments
+    });
   } catch (error) {
     console.error("Error fetching patient appointments:", error);
     res.status(500).json({ message: "Internal Server Error" });
@@ -134,7 +138,11 @@ export const createAppointment = async (req, res) => {
       status: "Pending",
     });
 
-    res.status(201).json(newAppointment);
+    res.status(201).json({
+      success: true,
+      message: "Appointment Booked Successfully",
+      payload: newAppointment,
+    });
   } catch (error) {
     console.error("Error creating appointment:", error);
     res.status(500).json({ message: "Internal Server Error" });
